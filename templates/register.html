@@ -1,0 +1,38 @@
+
+{% extends "base.html" %}
+
+{% block title %}Register | ParkSmart{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card">
+        <span class="tag">JOIN PARKSMART</span>
+        <h1>Create Account</h1>
+        <p>Start finding your perfect parking spot.</p>
+
+        <form method="POST">
+            <label>Username</label>
+            <input type="text" name="username"
+                   placeholder="Your name" required>
+
+            <label>Email Address</label>
+            <input type="email" name="email"
+                   placeholder="Your email" required>
+
+            <label>Password</label>
+            <input type="password" name="password"
+                   placeholder="Minimum 8 characters"
+                   minlength="8" required>
+
+            <button type="submit" class="btn full">
+                Create Account →
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            Already registered?
+            <a href="{{ url_for('login') }}">Login</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

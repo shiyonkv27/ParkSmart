@@ -1,0 +1,54 @@
+
+{% extends "base.html" %}
+
+{% block title %}ParkSmart | Smart Parking{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <span class="tag">SMART PARKING MANAGEMENT</span>
+
+        <h1>Parking made<br>
+            <span>simple & smarter.</span>
+        </h1>
+
+        <p>
+            Find available parking spaces, reserve your spot
+            and enjoy a stress-free parking experience.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{{ url_for('register') }}" class="btn">
+                Find Parking →
+            </a>
+            <a href="{{ url_for('login') }}" class="btn-secondary">
+                Login
+            </a>
+        </div>
+    </div>
+
+    <div class="hero-card">
+        <div class="parking-icon">🅿️</div>
+        <h2>Find Your Spot</h2>
+        <p>Smart parking. Easy booking.</p>
+        <div class="status"><span></span> System ready</div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <h3>01 / Availability</h3>
+        <p>Check parking slot availability instantly.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>02 / Reservation</h3>
+        <p>Reserve your parking space in seconds.</p>
+    </div>
+
+    <div class="feature-card">
+        <h3>03 / Convenience</h3>
+        <p>Manage your bookings from one dashboard.</p>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | ParkSmart{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-header">
+    <div>
+        <span class="tag">PARKING OVERVIEW</span>
+        <h1>Find your parking spot.</h1>
+        <p>Select an available slot to reserve it.</p>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="stat-card">
+        <p>Total Slots</p>
+        <h2>{{ slots|length }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Available</p>
+        <h2 class="green">{{ available_count }}</h2>
+    </div>
+
+    <div class="stat-card">
+        <p>Reserved</p>
+        <h2 class="orange">{{ occupied_count }}</h2>
+    </div>
+</section>
+
+<section class="parking-section">
+    <div class="section-heading">
+        <div>
+            <h2>Parking Slots</h2>
+            <p>Choose your preferred parking space.</p>
+        </div>
+        <div class="legend">
+            <span class="available-dot"></span> Available
+            <span class="occupied-dot"></span> Reserved
+        </div>
+    </div>
+
+    <div class="parking-grid">
+        {% for slot in slots %}
+            <div class="slot-card
+                {% if slot.id in booked_slot_ids %}occupied{% else %}available{% endif %}">
+
+                <div class="slot-icon">🅿</div>
+                <h3>{{ slot.slot_number }}</h3>
+                <p>{{ slot.location }}</p>
+
+                {% if slot.id in booked_slot_ids %}
+                    <span class="slot-status">Reserved</span>
+                    <button class="btn-disabled" disabled>
+                        Unavailable
+                    </button>
+                {% else %}
+                    <span class="slot-status">Available</span>
+                    <form method="POST"
+                          action="{{ url_for('book_slot', slot_id=slot.id) }}">
+                        <button type="submit" class="btn full">
+                            Book Slot
+                        </button>
+                    </form>
+                {% endif %}
+            </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="parking-section">
+    <h2>My Bookings</h2>
+
+    {% if my_bookings %}
+        <div class="booking-list">
+            {% for booking in my_bookings %}
+                <div class="booking-item">
+                    <div>
+                        <h3>{{ booking.slot.slot_number }}</h3>
+                        <p>{{ booking.slot.location }} · Active booking</p>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('cancel_booking', booking_id=booking.id) }}">
+                        <button class="cancel-btn" type="submit">
+                            Cancel
+                        </button>
+                    </form>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p class="empty">You don't have any active bookings yet.</p>
+    {% endif %}
+</section>
+
+{% endblock %}
